@@ -32,4 +32,55 @@
  */
 export function calculateCoffeePrice(size, type, extras = {}) {
   // Your code here
+  if(size !== "small" && size !== "medium" && size !== "large"){
+    return -1;
+  }
+  if(type !== "regular" && type !== "latte" && type !== "cappuccino" && type !== "mocha"){
+    return -1;
+  }
+  let basePrice =0;
+  let typePrice =0;
+  let extrasPrice =0;
+
+  if(size === "small"){
+    basePrice = 3.00;
+    if(type==="regular"){
+      typePrice = 0.00;
+    } else if(type==="latte"){
+      typePrice = 1.00;
+    } else if(type==="cappuccino"){
+      typePrice = 1.50;
+    } else if(type==="mocha"){
+      typePrice = 2.00;
+    }
+  } else if(size === "medium"){
+    basePrice =4.00;
+    if(type==="regular"){
+      typePrice =0.00;
+    } else if(type==="latte"){
+      typePrice =1.00;
+    } else if(type==="cappuccino"){
+      typePrice =1.50;
+    } else if(type==="mocha"){
+      typePrice =2.00;
+    }
+  } else if(size === "large"){
+    basePrice =5.00;
+    if(type==="regular"){
+      typePrice =0.00;
+    } else if(type==="latte"){
+      typePrice =1.00;
+    } else if(type==="cappuccino"){
+      typePrice =1.50;
+    } else if(type==="mocha"){
+      typePrice =2.00;
+    }
+  }
+  if(extras.whippedCream){
+    extrasPrice += 0.50;
+  }
+  if(extras.extraShot){
+    extrasPrice += 0.75;
+  }
+  return Math.round((basePrice + typePrice + extrasPrice) * 100) / 100;
 }
